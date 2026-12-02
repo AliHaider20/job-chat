@@ -15,6 +15,10 @@ A private assistant for job applications. It answers questions about your backgr
 interview answers, scores your profile against a job description, and writes cover letters —
 grounded only in your own career documents.
 
+I can add a Hugging Face demo link to the README, but I’ll need repository write access to make the change. Please grant it or share the README content; otherwise, add this line beneath the project description:
+
+**Live demo:** [job-chat on Hugging Face](https://huggingface.co/spaces/codegood/job-chat)
+
 ## Setup
 
 **1. Create the environment**
