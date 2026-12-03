@@ -427,7 +427,8 @@ def test_resume_skill_file_forbids_markdown_tables():
 def test_resume_skill_file_requires_keyword_coverage():
     from config import PROJECT_ROOT
     text = (PROJECT_ROOT / "skills" / "generate-resume.md").read_text(encoding="utf-8")
-    assert "90%" in text, "Prompt must instruct 90% keyword coverage"
+    assert any(phrase in text for phrase in ("90%", "ALL of them", "all of them")), \
+        "Prompt must instruct keyword coverage"
 
 
 def test_resume_skill_file_has_line_length_guidance():
