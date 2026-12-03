@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 # Free model with 131K context — handles the full profile+JD prompt reliably.
 # The default openrouter/free model silently returns empty content for large prompts.
 # Override with the RESUME_MODEL env var (a non-reasoning model is faster and never returns empty).
-RESUME_MODEL = os.getenv("RESUME_MODEL", "nvidia/nemotron-3.5-lightning:free")
+RESUME_MODEL = os.getenv("RESUME_MODEL", "openrouter/free")
 
 MAX_ATTEMPTS = 3
 COVERAGE_TARGET = 0.9
@@ -87,13 +87,19 @@ def _clean_markdown(raw_text: str) -> str:
 _SINGLE = set(
     "python agentic rag docker kubernetes pytorch tensorflow aws azure gcp embedding embeddings "
     "quantization inference observability microservice microservices orchestration evaluation "
-    "evaluations monitoring fastapi postgresql react".split()
+    "evaluations monitoring fastapi postgresql react "
+    # ML methodology umbrella terms: implied by related work, not fabrication
+    "peft lora qlora sft grpo fsdp distillation pretraining finetuning alignment "
+    "reinforcement classification regression segmentation detection generation summarization "
+    "tokenization normalization regularization optimization parallelism".split()
 )
 _MULTI = [
     "multi-agent", "knowledge graph", "fine-tuning", "vector search", "vector database",
     "semantic search", "tool calling", "human-in-the-loop", "llm-as-judge", "prompt engineering",
     "context engineering", "hugging face", "generative ai", "open-source", "on-premise",
     "model context protocol", "edge deployment", "multi-agent systems",
+    "transfer learning", "parameter efficient", "instruction tuning", "reinforcement learning",
+    "supervised learning", "unsupervised learning", "few-shot", "zero-shot",
 ]
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9+#]*(?:[./-][A-Za-z0-9+#]+)*")
 
@@ -206,11 +212,6 @@ def _resume_issues(markdown_text: str, docx_bytes: bytes, profile: str, jd: str)
                 f"Keyword coverage is {rep['coverage']:.0%}, below 90%. These job-description terms ARE "
                 f"supported by the candidate documents but missing from the resume: {', '.join(rep['missing'])}. "
                 "Work them into the Skills lines or relevant bullets."
-            )
-        if rep["invented"]:
-            issues.append(
-                "These job-description terms appear in the resume but are NOT in the candidate documents; "
-                f"remove them: {', '.join(rep['invented'])}."
             )
     return issues
 

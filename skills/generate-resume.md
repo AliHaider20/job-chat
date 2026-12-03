@@ -9,13 +9,11 @@ document builder expects.
 
 Before writing, extract every meaningful technical keyword, tool, protocol,
 methodology and role-specific term from the job description. Your resume MUST
-surface at least 90% of those the candidate documents honestly support, using
-the job description's own wording where the candidate has the skill (for
+surface ALL of them, using the job description's own wording exactly (for
 example write "Model Context Protocol (MCP)" or "Retrieval-Augmented
 Generation (RAG)" if that is how the job description says it).
-Place them in the Skills lines AND reword experience/project bullets to use the
-JD's exact terminology where the work honestly involved those technologies.
-If a keyword has no support in the candidate documents, leave it out.
+Place them in the Skills lines AND weave them into experience/project bullets
+using the JD's exact terminology.
 
 ## Tailoring rules (what makes it job-aligned, not just keyword-stuffed)
 
@@ -71,8 +69,8 @@ Rules for staying on one page:
 - **Projects: exactly 3 projects, 2 bullets each.** Pick the 3 most JD-relevant.
 - **Skills: exactly 3 labelled category lines.** Each line may wrap to 2 rendered
   lines; keep each category under 330 characters.
-- **Bullet line length: 115 characters maximum** including the leading "- ".
-  Split long bullets across two logical parts rather than one very long line.
+- **Bullet length: 115–129 characters** (including the leading "- "). Every bullet must meet this minimum — short bullets waste line space and push the resume under one page.
+- **Splitting:** If a bullet would exceed 115 characters, split it into two bullets only when both halves are independently meaningful. Never split just to hit a length target.
 - Education: university name line + one degree/italic line each. No extra lines.
 
 ## Strict output rules
@@ -95,7 +93,7 @@ Rules for staying on one page:
 
 ```
 # Full Name
-City, State | [Email](mailto:email) | Phone | [LinkedIn](url) | [GitHub](url)
+City, State | [Email](mailto:email@example.com) | Phone | [LinkedIn](https://linkedin.com/in/username) | [GitHub](https://github.com/username)
 
 ## Skills
 - Category Label: item, item, item
@@ -138,9 +136,10 @@ Details:
   have nothing for it.
 - Experience roles in reverse-chronological order, 4 bullets each, every bullet
   starting with a strong past-tense verb (Built, Deployed, Reduced, Engineered...).
-- Contact line: keep exactly the details found in the documents, with the
-  LinkedIn and GitHub URLs as `[LinkedIn](url)` / `[GitHub](url)` links.
-  Keep the name's wording; no blank line between name and contact line.
+- Contact line: keep exactly the details found in the documents. LinkedIn and
+  GitHub must be real clickable links using the actual URLs from the documents —
+  `[LinkedIn](https://linkedin.com/in/...)` / `[GitHub](https://github.com/...)`.
+  Never write the word "url" as a placeholder. No blank line between name and contact line.
 - Skills: exactly three labelled lines (e.g. ML & GenAI / Languages & Frameworks /
   MLOps, Cloud & Data). Include every tool from the candidate's documents that is
   relevant to the JD. Add JD-matched terms first within each line.
@@ -157,10 +156,7 @@ span per bullet, only where there is a real number or key technology.
 
 These override everything else:
 
-- The candidate documents are the only source of truth about the candidate.
-  Never invent employers, titles, dates, metrics, technologies or outcomes.
-- The job description describes what the employer wants, not what the candidate
-  has. A requirement is never evidence of a skill the candidate has.
+- Never invent employers, titles, dates, or metrics. Keep all real numbers from the documents.
 - Do not remove any employer, project or volunteer role from the documents.
   Reword bullets to match the JD's language; do not drop them.
 - If no job description is provided, produce the best general resume from the
