@@ -224,6 +224,8 @@ def stream_response(
                     chat_history[-1]["content"] = str(resume_update["messages"][-1].text)
                     if resume_update.get("resume_file"):
                         chat_history.append({"role": "assistant", "content": {"path": resume_update["resume_file"]}})
+                    if resume_update.get("resume_pdf"):
+                        chat_history.append({"role": "assistant", "content": {"path": resume_update["resume_pdf"]}})
                     yield chat_history
     except Exception as exc:
         logger.exception("Request failed")

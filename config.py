@@ -7,11 +7,16 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv()  # project-local .env
+# Fall back to a global ~/.env, so the key can live once in your home dir instead
+# of being pasted or copied into every project. override=False (the default) keeps
+# the project .env and real environment variables winning over the global file.
+load_dotenv(Path.home() / ".env")
 
 PROJECT_ROOT = Path(__file__).parent
 
 DEFAULT_MODEL = "openrouter/free"
+RESUME_MODEL = "nvidia/nemotron-3.5-lightning:free"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_TEMPERATURE = 0.0
 # Drafting a cover letter is writing, not analysis: a little sampling gives

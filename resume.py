@@ -29,7 +29,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
-from config import PROJECT_ROOT
+from config import PROJECT_ROOT, RESUME_MODEL
 from observability import get_callbacks
 
 logger = logging.getLogger(__name__)
@@ -37,8 +37,6 @@ logger = logging.getLogger(__name__)
 # Free model with 131K context — handles the full profile+JD prompt reliably.
 # The default openrouter/free model silently returns empty content for large prompts.
 # Override with the RESUME_MODEL env var (a non-reasoning model is faster and never returns empty).
-RESUME_MODEL = os.getenv("RESUME_MODEL", "openrouter/free")
-
 MAX_ATTEMPTS = 3
 COVERAGE_TARGET = 0.9
 
@@ -157,7 +155,8 @@ def _soffice() -> str | None:
     return None
 
 
-def _count_pages_libreoffice(docx_bytes: bytes) -> int | None:
+def docx_to_pdf(docx_bytes: bytes) -> bytes | None:
+    """Render the .docx to PDF via LibreOffice. None if LibreOffice is absent or conversion fails."""
     exe = _soffice()
     if not exe:
         return None
@@ -169,11 +168,17 @@ def _count_pages_libreoffice(docx_bytes: bytes) -> int | None:
                 [exe, "--headless", "--convert-to", "pdf", "--outdir", tmp, str(src)],
                 capture_output=True, timeout=90, check=True,
             )
-            pdf = (Path(tmp) / "r.pdf").read_bytes()
-        return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", pdf)) or None
-    except Exception:  # noqa: BLE001 - measurement is best-effort
-        logger.warning("LibreOffice page count failed; falling back to estimate", exc_info=True)
+            return (Path(tmp) / "r.pdf").read_bytes()
+    except Exception:  # noqa: BLE001 - best-effort
+        logger.warning("LibreOffice conversion failed", exc_info=True)
         return None
+
+
+def _count_pages_libreoffice(docx_bytes: bytes) -> int | None:
+    pdf = docx_to_pdf(docx_bytes)
+    if pdf is None:
+        return None
+    return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", pdf)) or None
 
 
 def _estimate_pages(docx_bytes: bytes) -> int:
@@ -192,7 +197,12 @@ def _estimate_pages(docx_bytes: bytes) -> int:
 
 
 def count_pages(docx_bytes: bytes) -> int:
-    return _count_pages_libreoffice(docx_bytes) or _estimate_pages(docx_bytes)
+    t = time.monotonic()
+    pages, method = _count_pages_libreoffice(docx_bytes), "libreoffice"
+    if pages is None:
+        pages, method = _estimate_pages(docx_bytes), "estimate"
+    logger.info("[resume] page count = %d via %s — %.2fs", pages, method, time.monotonic() - t)
+    return pages
 
 
 def _resume_issues(markdown_text: str, docx_bytes: bytes, profile: str, jd: str) -> list[str]:
@@ -265,8 +275,12 @@ def generate_resume_docx(profile_data: str, job_description: str, llm) -> bytes:
                 "The free model may be rate-limited — try again in a moment, or switch to a paid model."
             )
 
+        t_render = time.monotonic()
         docx_bytes = _build_docx(markdown_text)
+        t_check = time.monotonic()
         issues = _resume_issues(markdown_text, docx_bytes, profile_data, job_description)
+        logger.info("[resume %d/%d] render %.2fs, checks %.2fs",
+                    attempt, MAX_ATTEMPTS, t_check - t_render, time.monotonic() - t_check)
         if best is None or len(issues) < best[0]:
             best = (len(issues), docx_bytes)
         if not issues:

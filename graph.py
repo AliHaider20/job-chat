@@ -30,7 +30,7 @@ from prompts import (
     build_trivial_prompt,
     render_skill_prompt,
 )
-from resume import RESUME_MODEL, generate_resume_docx
+from resume import RESUME_MODEL, docx_to_pdf, generate_resume_docx
 from retrieval import ProfileIndex, chunk_documents
 from router import SemanticRouter
 from skills import DRAFTING_SKILLS, SKILLS, load_skill
@@ -44,8 +44,9 @@ class ChatState(TypedDict):
     job_description: str
     # A skill key from skills.SKILLS when a button was pressed; empty for free-form chat.
     action: str
-    # Path of the .docx written by the resume node; empty otherwise.
+    # Paths of the files the resume node wrote; empty otherwise.
     resume_file: str
+    resume_pdf: str
 
 
 ATS_NODE = "ats_analysis"
@@ -222,16 +223,24 @@ def build_graph(api_key=None, profile_data=None):
     resume_llm = build_llm(api_key=api_key, model=RESUME_MODEL, max_tokens=75000)
 
     def resume_generation(state: ChatState):
-        """Draft, check and render a one-page .docx resume for the loaded job description."""
+        """Draft, check and render a one-page resume (.docx, plus .pdf when LibreOffice is present)."""
         docx_bytes = generate_resume_docx(
             profile_data, state.get("job_description") or "", resume_llm
         )
         with tempfile.NamedTemporaryFile(prefix="resume_", suffix=".docx", delete=False) as tmp:
             tmp.write(docx_bytes)
-        return {
+        result = {
             "messages": [AIMessage(content="Your tailored one-page resume is ready (.docx).")],
             "resume_file": tmp.name,
         }
+        # LibreOffice already renders a PDF for the page-count check; reuse it for a downloadable file.
+        pdf_bytes = docx_to_pdf(docx_bytes)
+        if pdf_bytes:
+            with tempfile.NamedTemporaryFile(prefix="resume_", suffix=".pdf", delete=False) as tmp_pdf:
+                tmp_pdf.write(pdf_bytes)
+            result["resume_pdf"] = tmp_pdf.name
+            result["messages"] = [AIMessage(content="Your tailored one-page resume is ready (.docx and .pdf).")]
+        return result
 
     builder = StateGraph(ChatState)
     builder.add_node("answer", answer)
