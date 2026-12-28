@@ -1,0 +1,59 @@
+About the job
+We are so glad you are interested in joining Sutter Health!
+
+Organization
+
+SHSO-Sutter Health System Office-Bay
+
+Position Overview
+
+The AI Solutions Architect III is a hands-on, forward-deployed technical professional responsible for designing, developing, and delivering production-ready AI solutions that address complex clinical, operational, and business challenges across Sutter Health.
+
+Working directly with clinicians, business stakeholders, product managers, data scientists, and engineering teams, this role translates real-world workflow challenges into practical, scalable AI applications. Responsibilities span solution discovery, requirements definition, architecture, rapid prototyping, technical implementation, enterprise integration, production deployment, and continuous improvement.
+
+The position focuses on applied AI solution engineering, including generative AI, large language models (LLMs), AI agents, retrieval-augmented generation (RAG), intelligent workflow automation, and integration with enterprise and healthcare systems.
+
+The ideal candidate combines strong solution architecture capabilities with hands-on software engineering experience and the ability to independently deliver working solutions. The role requires technical ownership, sound architectural judgment, effective stakeholder engagement, and a strong focus on measurable business outcomes.
+
+This is an application and solution focused engineering position that builds upon existing enterprise cloud, data, and AI platforms rather than designing or managing the underlying infrastructure.
+
+Job Description
+
+***Please Note: While this position is listed as hybrid, regular in-office attendance is required. Candidates should be prepared to commute to the office on a consistent basis to support team collaboration and business needs.***
+
+Education
+
+Equivalent experience will be accepted in lieu of the required degree or diploma.
+
+Bachelor's: Computer Science, Information Technology, or related field
+
+Typical Experience
+
+8 years of recent relevant experience.
+
+Preferred Experience
+
+Experience leading end-to-end AI solution delivery, from business discovery and solution design through development, deployment, and production support.
+Demonstrated ability to work directly with clinical, operational, and business stakeholders to translate complex workflows and ambiguous requirements into practical AI solutions.
+Hands-on experience architecting and developing Generative AI, LLM, RAG, and agentic AI applications using frameworks such as LangChain, LangGraph, or Semantic Kernel.
+Strong technical proficiency in Python, SQL, REST APIs, backend development, and enterprise application integration.
+Experience with Azure Fabric, Microsoft Foundry, Copilot Studio, Databricks, or comparable AI development platforms.
+Experience designing scalable, secure AI solution architectures integrating enterprise applications, data sources, APIs, and workflow automation.
+Familiarity with Docker, Azure Container Apps, GitHub Actions, Azure DevOps, and application-level CI/CD practices.
+Experience with LLMOps, AI evaluation, prompt engineering, observability, monitoring, and production troubleshooting.
+Experience rapidly prototyping solutions, validating with end users, and iterating based on feedback and measurable business outcomes.
+Ability to independently drive technical decisions, communicate architectural trade-offs, and collaborate across product, engineering, data science, and security teams.
+Familiarity with healthcare systems and interoperability standards such as Epic, FHIR, HL7, Clarity, or Caboodle, along with HIPAA and responsible AI practices.
+Experience developing reusable solution patterns and technical documentation to accelerate AI adoption across multiple business functions.
+Demonstrated ability to balance rapid prototyping with production engineering standards, delivering solutions that are reliable, maintainable, and aligned with measurable business outcomes.
+
+Skills And Knowledge
+
+Advanced knowledge in formulating state-of-the-art enterprise strategic architecture framework plans.
+Advanced knowledge in the engineering, implementation, operation, maintenance, and support of a wide range of server and storage platforms.
+Expert knowledge of visualization technologies.
+Set priorities which accurately reflect the relative importance of job responsibilities and prioritize assignments to complete work in a timely manner.
+Analyze information, problems, situations, practices, or procedures in order to identify patterns, tendencies, and relationships resulting in the formulation of logical and objective conclusions.
+Establish and maintain cooperative working relationships with audiences across all areas and levels within Sutter Health as well as external organizations.
+Verbal and writing skills to effectively communicate with diverse groups such as: executives, managers, and subject matter experts.
+Skilled in developing documentation at a technical and user level.

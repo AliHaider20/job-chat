@@ -286,7 +286,7 @@ with gr.Blocks(title="job-chat", fill_height=True, analytics_enabled=False) as d
             with gr.Row():
                 generate_resume_btn = gr.Button(RESUME_LABEL, size="sm", variant="secondary")
 
-            chatbot = gr.Chatbot(height=520, show_label=False, resizable=True)
+            chatbot = gr.Chatbot(height=520, show_label=False, resizable=True, type="messages")
             with gr.Row():
                 query_box = gr.Textbox(
                     placeholder="Ask a question...",

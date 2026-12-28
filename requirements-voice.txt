@@ -1,0 +1,21 @@
+# Voice interviewer transport. Install INTO the main venv, after requirements.txt:
+#     pip install -r requirements-voice.txt
+#
+# This deliberately leaves the venv in a state `pip check` calls inconsistent,
+# because no consistent state exists (measured 2026-12-25):
+#   fastrtc 0.0.34 (latest)  -> gradio<6.0,>=4.0
+#   gradio 5.x               -> pillow<12.0
+#   fastembed 0.8.0 (py3.14) -> pillow>=12.0   <- main app: router + retrieval
+#   pdfplumber 0.11.10       -> pillow>=12.2   <- main app: PDF upload parsing
+# voice_app.py imports dataloader, so the voice app needs that same stack; a
+# separate venv hits the identical conflict and cannot avoid it either.
+#
+# Verified to work anyway on pillow 11.3.0: fastembed embeddings (384-dim),
+# pdfplumber text extraction, and the full 258-test suite all pass. pillow>=12
+# is only needed for image paths neither library exercises here.
+#
+# Keep it OUT of requirements.txt: the HF Space builds with that file, and a
+# combined file fails with ResolutionImpossible, breaking the Space build.
+#
+# Re-check on each fastrtc release; when it supports gradio 6, merge this in.
+fastrtc==0.0.34

@@ -19,6 +19,11 @@ pypdfium2==5.14.0
 # Makes Python trust the OS certificate store. Required on networks that do
 # TLS inspection (corporate proxy / antivirus); harmless elsewhere.
 pip-system-certs==5.3
+# Deepgram STT/TTS is called over REST; httpx was already present via openai, pinned here now.
+httpx==0.29.0
 spaces>=0.51
+# gradio 6 is REQUIRED, not preferred: gradio 5 caps pillow<12, but fastembed 0.8
+# (py3.14) and pdfplumber need pillow>=12. See requirements-voice.txt for why the
+# voice app cannot share this venv.
 gradio>=6.0.0
 pytest>=9.1.1

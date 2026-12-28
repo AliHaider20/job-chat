@@ -106,6 +106,14 @@ job-chat/
 ├── dataloader.py                # Converts uploads and formats Markdown profile documents
 ├── config.py                    # Environment settings with validation
 ├── observability.py             # Langfuse tracing (optional, fails open)
+├── voice_app.py                 # Voice mock interviewer — separate entry point (port 7861)
+├── voice.py                     # Audio loop: Deepgram STT/TTS, sentence batching, FastRTC stream
+├── interview.py                 # Interview brain: phases, grounded questions, provider choice
+├── scorecard.py                 # End-of-interview scorecard (model judges, Python scores)
+├── voice_smoke.py               # Live Deepgram round-trip check (no mic needed)
+├── requirements-voice.txt       # Voice deps (fastrtc) — install after requirements.txt
+├── pyproject.toml               # uv dependency set + pillow override
+├── uv.lock                      # Locked local env (uv sync)
 ├── tests/                       # Unit tests; no API calls
 ├── .github/workflows/tests.yml  # CI: runs the suite on push and pull request
 ├── requirements.txt             # Runtime
@@ -187,6 +195,67 @@ behind it.
 
 **Persistence.** A SQLite checkpointer keeps each thread on disk, so conversations survive a
 restart. "Reset conversation" starts a new thread; the previous one is retained.
+
+## Voice mock interviewer
+
+A spoken mock interview grounded in the same profile and job description:
+
+```
+mic → Deepgram STT → interview brain (OpenRouter/Groq) → Deepgram TTS → speaker
+```
+
+FastRTC supplies the WebRTC transport, Silero VAD turn-taking and barge-in, so the interviewer
+stops talking the moment you do. The brain walks six phases — intro, behavioral, technical,
+role-specific, candidate questions, wrap — asking one question per turn and probing vague
+answers. Say **"end the interview"** and it closes out, grades the transcript into an
+`InterviewScorecard`, shows the report on screen and writes `interview_feedback.md`. As with the
+ATS score, the model judges each dimension and Python computes the overall number.
+
+**Dependency conflict (real, not a preference).** FastRTC 0.0.34 — the latest — requires
+`gradio<6`, and gradio 5 caps `pillow<12`, while `fastembed` (router + retrieval) and
+`pdfplumber` (PDF uploads) require `pillow>=12`. No pillow satisfies all of them, so **no
+resolver can succeed**: a combined requirements file fails with `ResolutionImpossible`. This is
+why `requirements.txt` keeps `gradio>=6.0.0` — the Hugging Face Space builds from that file.
+
+Verified on pillow 11.3.0 anyway: fastembed embeddings, pdfplumber text extraction and the full
+test suite all pass. pillow>=12 is only needed for image paths neither library exercises here.
+
+With pip — two commands, in this order (one combined command fails):
+
+```bash
+pip install -r requirements.txt
+pip install -r requirements-voice.txt   # downgrades gradio; `pip check` will flag pillow
+```
+
+With uv — reproducible, since `uv.lock` records the exact working state:
+
+```bash
+uv sync      # creates .venv with gradio 5.50.0 + pillow 11.3.0
+```
+
+`pyproject.toml` uses `[tool.uv] override-dependencies` to hold pillow below 12, which pip
+cannot express (`--constraint` only narrows a range, never widens one). The override holds
+pillow *down* deliberately: that is the combination actually tested. Re-check on each fastrtc
+release — once it supports gradio 6 the conflict disappears and both files can merge.
+
+Set `DEEPGRAM_API_KEY`, an LLM key, `PROFILE_FILES` and `JD_FILE` (see `.env.example`), then:
+
+```bash
+python voice_smoke.py     # optional: verify Deepgram STT+TTS without a mic
+python voice_app.py       # http://localhost:7861
+```
+
+| Variable | Purpose |
+|---|---|
+| `DEEPGRAM_API_KEY` | Required. Nova-3 speech-to-text and Aura-2 text-to-speech. |
+| `OPENROUTER_API_KEY` / `GROQ_API_KEY` / `GOOGLE_AI_STUDIO_API_KEY` | Interview LLM — any one. With several set, precedence is openrouter > groq > google. All three are called over the OpenAI protocol, Google via its OpenAI-compatible endpoint. |
+| `INTERVIEW_PROVIDER` | Force one provider: `openrouter`, `groq` or `google`. |
+| `INTERVIEW_MODEL` | Override the model for live turns. Must be fast and **non-reasoning**. |
+| `PROFILE_FILES` | Comma-separated resume/profile files (pdf, docx, md, txt). |
+| `JD_FILE` | Plain-text job description. |
+
+Provider calls are isolated to `transcribe()` and `speak()` in `voice.py`, so swapping Deepgram
+for local models or another vendor touches only those two functions.
 
 ## Tests
 

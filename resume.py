@@ -219,7 +219,7 @@ def _resume_issues(markdown_text: str, docx_bytes: bytes, profile: str, jd: str)
         rep = keyword_report(jd, profile, markdown_text)
         if rep["coverage"] < COVERAGE_TARGET and rep["missing"]:
             issues.append(
-                f"Keyword coverage is {rep['coverage']:.0%}, below 90%. These job-description terms ARE "
+                f"Keyword coverage is {rep['coverage']:.0%}, below {COVERAGE_TARGET:.0%}. These job-description terms ARE "
                 f"supported by the candidate documents but missing from the resume: {', '.join(rep['missing'])}. "
                 "Work them into the Skills lines or relevant bullets."
             )

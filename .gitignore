@@ -5,9 +5,16 @@ __pycache__/
 *.pyc
 .claude
 .instance/
+temp/
 
 # LangGraph checkpoints
 checkpoints.sqlite
 checkpoints.sqlite-*
 
+# Voice interviewer output
+tts_out.wav
+interview_feedback.md
+
 experiment.ipynb
+# Tool session state, not project code
+.instance/

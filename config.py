@@ -48,6 +48,9 @@ class ConfigError(RuntimeError):
 @dataclass(frozen=True)
 class Settings:
     openrouter_api_key: str
+    deepgram_api_key: str  # voice interviewer STT + TTS; empty disables voice
+    groq_api_key: str  # alternative interview LLM; OpenRouter wins when both are set
+    google_api_key: str  # Google AI Studio (Gemini), via its OpenAI-compatible endpoint
     candidate_name: str
     model: str
     temperature: float
@@ -97,6 +100,14 @@ def get_settings(require_api_key=True) -> Settings:
 
     return Settings(
         openrouter_api_key=api_key,
+        deepgram_api_key=os.getenv("DEEPGRAM_API_KEY", "").strip(),
+        groq_api_key=os.getenv("GROQ_API_KEY", "").strip(),
+        # GOOGLE_AI_STUDIO_API_KEY is the name AI Studio hands out; the other two are aliases.
+        google_api_key=(
+            os.getenv("GOOGLE_AI_STUDIO_API_KEY", "").strip()
+            or os.getenv("GOOGLE_API_KEY", "").strip()
+            or os.getenv("GEMINI_API_KEY", "").strip()
+        ),
         candidate_name=os.getenv("CANDIDATE_NAME", "").strip() or "the candidate",
         model=os.getenv("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL,
         temperature=_get_float("LLM_TEMPERATURE", DEFAULT_TEMPERATURE),
